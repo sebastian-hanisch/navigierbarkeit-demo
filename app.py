@@ -173,7 +173,7 @@ st.markdown(
 | **Die Fernkontakte folgen dem Abstand** | Das beste r hängt von der Gittergröße ab; für große Gitter nennt die Theorie r = 2, bei kleinen liegt das Minimum darunter (Reihe „Wo liegt das beste r?“). | diese Demo |
 | **Ein Netz mit Koordinaten** | Reale Netze haben meist keine bekannten Koordinaten; ob und wie sich solche aus dem Netz schätzen lassen, prüft diese Demo nicht. | Netze im Raum (Folgestück) |
 | **Dezentral heißt nur nahe Nachbarn** | Wer mehr als die Nachbarn kennt (Ortskenntnis, Hinweise), kann besser suchen; die Greedy-Suche ist die einfachste Strategie. | Modellwahl (Folgestück) |
-| **Größe n bis 3 000 bzw. L bis 120** | Aussagen über die Skalierung bei wachsendem n sind Extrapolation aus vier Gittergrößen. | diese Demo |
+| **Größe n bis 3 000, L bis 240 (Regler bis 120)** | Aussagen über die Skalierung bei wachsendem n sind Extrapolation aus vier Gittergrößen. | diese Demo |
 """
 )
 
@@ -197,7 +197,7 @@ $$P(v \mid u) = \frac{d(u,v)^{-r}}{\sum_{w \ne u} d(u,w)^{-r}}.$$
 
 **Greedy-Suche.** Von der aktuellen Stelle $x$ zum Ziel $t$ zu dem Nachbarn (einschließlich Fernkontakt), der $d(\cdot, t)$ minimiert. Ein Gitternachbar hat immer einen kleineren Abstand, die Suche gelingt also immer, und die Zahl der Schritte ist höchstens $d(s,t)$.
 
-**Theorie** (aus dem Gedächtnis, nicht im Original geprüft): für $r = 2$ braucht die Greedy-Suche im Mittel $O(\log^2 n)$ Schritte, für andere $r$ wächst die Schrittzahl mindestens polynomial in der Seitenlänge $L$ (für $r < 2$ mindestens wie $L^{(2-r)/3}$, für $r > 2$ mindestens wie $L^{(r-2)/(r-1)}$; $n = L^2$). Das sind Aussagen für $n \to \infty$; die Messreihe zeigt, wo das Minimum bei endlichem $L$ liegt.
+**Theorie** (Kleinberg, STOC 2000; bewiesen für das $n \times n$-Gitter ohne Randverbindung, die Demo rechnet auf dem Torus): für $r = 2$ braucht die Greedy-Suche im Mittel $O(\log^2 n)$ Schritte, für andere $r$ wächst die Schrittzahl mindestens polynomial in der Seitenlänge $L$ (für $r < 2$ mindestens wie $L^{(2-r)/3}$, für $r > 2$ mindestens wie $L^{(r-2)/(r-1)}$; $n = L^2$). Das sind Aussagen für $n \to \infty$; die Messreihe zeigt, wo das Minimum bei endlichem $L$ liegt.
 
 **Hyperbolischer Zufallsgraph** (Temperatur null). $n$ Punkte mit Winkel $\theta$ gleichverteilt auf $[0, 2\pi)$ und Radius $r$ mit Dichte $\propto \sinh(\alpha r)$ auf $[0, R]$. Hyperbolischer Abstand:
 
@@ -207,7 +207,7 @@ Zwei Knoten sind verbunden, wenn $d \le R$. Der Exponent der Gradverteilung ist 
 
 **Falsch gelesene Koordinaten.** „Euklidisch“: die Koordinaten $(r, \theta)$ werden als Polarkoordinaten der euklidischen Ebene gelesen; „vertauscht“: jedem Knoten werden Radius und Winkel eines anderen Knotens zugeordnet.
 
-**Literatur** (aus dem Gedächtnis, nicht im Original geprüft): Kleinberg, *Navigation in a small world*, Nature 406 (2000), und *The small-world phenomenon: an algorithmic perspective*, STOC 2000; Boguñá, Krioukov und Claffy, *Navigability of complex networks*, Nature Physics 5 (2009); Krioukov, Papadopoulos, Kitsak, Vahdat und Boguñá, *Hyperbolic geometry of complex networks*, Physical Review E 82 (2010).
+**Literatur:** Kleinberg, *Navigation in a small world*, Nature 406, 845 (2000), und *The small-world phenomenon: an algorithmic perspective*, STOC 2000, 163–170; Boguñá, Krioukov und Claffy, *Navigability of complex networks*, Nature Physics 5, 74–80 (2009); Krioukov, Papadopoulos, Kitsak, Vahdat und Boguñá, *Hyperbolic geometry of complex networks*, Physical Review E 82, 036106 (2010).
         """
     )
 

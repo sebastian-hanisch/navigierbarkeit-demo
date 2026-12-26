@@ -36,7 +36,7 @@ PRESETS = {
 }
 PRESET_HELP = {
     "Kleinberg: Fernkontakte mit r = 2": "Jeder Knoten eines 60 × 60-Gitters hat einen Fernkontakt, dessen Abstand mit Gewicht d hoch minus 2 gezogen wird: die Theorie nennt r = 2 den Wert, bei dem die dezentrale Suche für wachsende Gitter am besten skaliert.",
-    "Kleinberg: Fernkontakte zufällig (r = 0)": "Fernkontakte zu gleichverteilt zufälligen Knoten: bei 3 600 Knoten verkürzt das die Suche schon auf etwa die Hälfte der Gitterschritte; für große Gitter sagt die Theorie, dass dieser Vorteil verloren geht (siehe Messreihe).",
+    "Kleinberg: Fernkontakte zufällig (r = 0)": "Fernkontakte zu gleichverteilt zufälligen Knoten: bei 3 600 Knoten verkürzt das die Suche schon auf etwa die Hälfte der Gitterschritte; für große Gitter wächst die Schrittzahl laut Theorie dann polynomial mit der Seitenlänge, bei r = 2 nur mit dem Quadrat des Logarithmus (siehe Messreihe).",
     "Kleinberg: nur nahe Fernkontakte (r = 4)": "Fast alle Fernkontakte liegen gleich neben dem Knoten: das Netz ist beinahe ein reines Gitter, und die Suche braucht nahezu so viele Schritte wie der Gitterabstand.",
     "Hyperbolisch: richtige Geometrie": "2 000 Knoten in der hyperbolischen Ebene, Kante bei Abstand höchstens R: die Greedy-Suche nach dem richtigen hyperbolischen Abstand findet fast immer einen kürzesten Weg.",
     "Hyperbolisch: als euklidisch gelesen": "Dasselbe Netz, aber die Suche liest die Koordinaten (r, θ) als euklidische Polarkoordinaten: sie bleibt in den meisten Fällen stecken.",
