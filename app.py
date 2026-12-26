@@ -58,6 +58,17 @@ Weiter unten: 🔬 **Messreihen** (das beste r je Gittergröße, Geometrie richt
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kurze-wege-finden-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Brief soll zu einer fremden Person, und jeder darf ihn nur an einen Bekannten weitergeben. Niemand sieht das ganze Netz. Jeder wählt den Bekannten, der dem Ziel am nächsten wohnt (**gierige Suche**). Ob das kurze Wege findet, hängt vom Netz ab. In einem Gitter mit Fernbekannten kommt es darauf an, in welchen Entfernungen diese wohnen. In einem Netz mit stark vernetzten Drehkreuzen gelingt die Suche meist, solange sie die Lage der Knoten richtig liest. Liest sie diese falsch, bleibt sie oft stecken. Die Netze sind erzeugt und vereinfacht und sagen nichts über ein bestimmtes echtes Netz.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/kurze-wege-finden-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So sucht die Greedy-Suche", expanded=True):
     st.markdown(
         """
@@ -180,17 +191,29 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kurze-wege-finden-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.**
+**Lesehilfe.** Gegeben sind ein Netz, in dem jeder Knoten nur seine Nachbarn kennt, eine Geometrie, die Abstände zum Ziel misst, sowie zufällige Paare aus Start und Ziel. Gesucht sind der Anteil gelungener Suchen, ihre Schrittzahl und ihre Streckung gegenüber dem kürzesten Weg.
 
 | Symbol | Bedeutung |
 |---|---|
-| $L$ | Seitenlänge des Gitters, $n = L^2$ Knoten |
+| $L$ | Seitenlänge des Gitters mit $n = L^2$ Knoten |
+| $u, v, w$ | Knoten; $v$ ist der Fernkontakt von $u$ |
 | $d(u,v)$ | Gitterabstand auf dem Torus (Summe der Abstände in beiden Richtungen) |
-| $r$ | Exponent der Fernkontakte |
-| $R, \alpha$ | Radius der hyperbolischen Scheibe und Radialparameter |
+| $r$ | Exponent der Fernkontakte: je größer, desto näher wohnen sie |
+| $n$ | Zahl der Knoten |
+| $r_1, r_2$ | Radien zweier Knoten in der hyperbolischen Scheibe |
+| $\Delta\theta$ | Winkel zwischen zwei Knoten |
+| $d$ | hyperbolischer Abstand zweier Knoten |
+| $R, \alpha$ | Radius der Scheibe und Radialparameter |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/kurze-wege-finden-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Kleinberg-Gitter.** Jeder Knoten $u$ hat vier Gitternachbarn und einen gerichteten Fernkontakt $v$, gezogen mit Wahrscheinlichkeit
 
 $$P(v \mid u) = \frac{d(u,v)^{-r}}{\sum_{w \ne u} d(u,w)^{-r}}.$$
